@@ -8,14 +8,14 @@ function WelcomeIntro() {
   if (reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try { if (sessionStorage.getItem("apant-welcome")) return; sessionStorage.setItem("apant-welcome","1"); } catch {}
   setVisible(true);
-  const timer = window.setTimeout(() => setVisible(false), 1550);
+  const timer = window.setTimeout(() => setVisible(false), 4200);
   return () => window.clearTimeout(timer);
  }, [reduced]);
- return <AnimatePresence>{visible && <motion.div initial={{opacity:1}} exit={{opacity:0,y:"-4%"}} transition={{duration:.4}} className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-center text-white" style={{background:"radial-gradient(ellipse at center,#12354d,#050e1c 70%)"}}>
- <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35}} className="text-xs font-semibold tracking-[.4em] text-cyan-300">WELCOME TO</motion.p>
- <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:.15,duration:.5}} className="mt-4 text-4xl font-extrabold tracking-tight sm:text-7xl">AASHISH <span className="text-cyan-300">PANT</span></motion.div>
- <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.4,duration:.4}} className="mt-4 text-sm tracking-[.25em] text-slate-300">PERSONAL PORTFOLIO</motion.p>
- <div className="mt-8 h-px w-32 bg-white/20"><motion.div initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:1.4,ease:"linear"}} className="h-full origin-left bg-cyan-300"/></div>
+ return <AnimatePresence>{visible && <motion.div initial={{opacity:1}} exit={{opacity:0}} transition={{duration:.8}} className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-center text-white" style={{background:"radial-gradient(ellipse at center,#12354d,#050e1c 70%)"}}>
+ <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.8}} className="text-xs font-semibold tracking-[.4em] text-cyan-300">WELCOME TO</motion.p>
+ <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:1,duration:.8}} className="mt-4 text-4xl font-extrabold tracking-tight sm:text-7xl">AASHISH <span className="text-cyan-300">PANT</span></motion.div>
+ <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:2,duration:.8}} className="mt-4 text-sm tracking-[.25em] text-slate-300">PERSONAL PORTFOLIO</motion.p>
+ <div className="mt-8 h-px w-32 bg-white/20"><motion.div initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:4.2,ease:"linear"}} className="h-full origin-left bg-cyan-300"/></div>
  <button onClick={()=>setVisible(false)} className="absolute bottom-8 right-8 text-sm text-cyan-100 underline underline-offset-4">Skip intro</button>
  </motion.div>}</AnimatePresence>;
 }

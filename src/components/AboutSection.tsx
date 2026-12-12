@@ -35,24 +35,25 @@ const AboutSection = () => (
           <span className="text-accent text-sm font-medium uppercase tracking-widest">About Me</span>
         </div>
         <h2 className="section-title">Getting to know <span className="gradient-text">Aashish</span></h2>
-        <p className="section-subtitle">Bridging technology and society</p>
+        <p className="section-subtitle !mb-4">Bridging technology and society</p>
 
-        <div className="grid lg:grid-cols-5 gap-8">
+        <div className="grid lg:grid-cols-5 gap-4 items-start">
           {/* Main text */}
           <div className="lg:col-span-3">
-            <div className="glass-card relative overflow-hidden">
+            <div className="glass-card relative overflow-hidden !p-4">
               <div className="absolute top-0 left-0 w-1 h-full rounded-full" style={{ background: "var(--gradient-accent)" }} />
-              <p className="text-foreground/80 leading-relaxed text-lg pl-4">
-                Aashish Pant is a motivated and creative first-year Computer Engineering student based in Kathmandu, Nepal. Alongside his technical journey, he is deeply engaged in understanding politics as a political observer and actively contributes as a social writer focusing on youth voices. He aims to uplift perspectives through impactful articles and digital platforms. With strong communication skills and curiosity, he bridges technology and society.
-              </p>
+              <p className="text-foreground/80 leading-relaxed text-base pl-3">
+                Aashish Pant is a motivated and creative first-year Computer Engineering student based in Kathmandu, Nepal. </p>
+              <details className="mt-2 pl-3 text-sm text-muted-foreground"><summary className="cursor-pointer text-accent font-medium">Read more</summary><p className="mt-2 leading-relaxed">Alongside his technical journey, he is deeply engaged in understanding politics as a political observer and actively contributes as a social writer focusing on youth voices. He aims to uplift perspectives through impactful articles and digital platforms. With strong communication skills and curiosity, he bridges technology and society.
+              </p></details>
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-4 mt-6">
+            <div className="grid grid-cols-3 gap-2 mt-3">
               {stats.map((s, i) => (
                 <motion.div
                   key={s.label}
-                  className="text-center glass-card py-4"
+                  className="text-center glass-card !p-2"
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -66,20 +67,20 @@ const AboutSection = () => (
           </div>
 
           {/* Highlights */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-2 grid grid-cols-2 gap-2">
             {highlights.map(({ icon: Icon, label, color }, i) => (
               <motion.div
                 key={label}
-                className="glass-card flex items-center gap-4 hover-lift group cursor-default"
+                className="glass-card !p-2 flex items-center gap-2 group cursor-default"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
               >
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-lg`}>
+                <div className={`w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br ${color} flex items-center justify-center shadow-lg`}>
                   <Icon size={18} className="text-primary-foreground" />
                 </div>
-                <span className="text-sm font-medium group-hover:text-accent transition-colors">{label}</span>
+                <span className="text-xs font-medium group-hover:text-accent transition-colors">{label}</span>
               </motion.div>
             ))}
           </div>

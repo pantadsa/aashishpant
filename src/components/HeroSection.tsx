@@ -23,7 +23,7 @@ const HeroSection = () => (
       <figure className="relative mx-auto w-full max-w-[350px] md:max-w-[420px]">
         <div aria-hidden="true" className="absolute inset-8 rounded-full bg-orange-500/10 blur-3xl"/>
         <div className="relative mx-auto aspect-square w-[85%] overflow-hidden rounded-full border border-orange-400/30 bg-[#242424] shadow-2xl">
-          <img src={desktop} srcSet={mobile + " 320w, " + desktop + " 600w"} sizes="(min-width: 768px) 360px, 280px" alt="Aashish Pant" width={600} height={800} fetchPriority="high" className="h-full w-full object-cover object-center grayscale"/>
+          <img src={desktop} srcSet={mobile + " 320w, " + desktop + " 600w"} sizes="(min-width: 768px) 360px, 280px" alt="Aashish Pant" width={600} height={800} fetchPriority="high" className="h-full w-full object-cover object-center"/>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute bottom-3 left-0 h-24 w-full -rotate-12 rounded-[50%] border-b-2 border-orange-500/70"/>
         <span aria-hidden="true" className="absolute right-0 top-12 h-3 w-3 rounded-full bg-orange-500/70"/>

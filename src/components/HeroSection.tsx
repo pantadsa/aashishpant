@@ -1,3 +1,25 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+
+function WelcomeIntro() {
+ const reduced = useReducedMotion();
+ const [visible, setVisible] = useState(false);
+ useEffect(() => {
+  if (reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if (sessionStorage.getItem("apant-welcome")) return; sessionStorage.setItem("apant-welcome","1"); } catch {}
+  setVisible(true);
+  const timer = window.setTimeout(() => setVisible(false), 1550);
+  return () => window.clearTimeout(timer);
+ }, [reduced]);
+ return <AnimatePresence>{visible && <motion.div initial={{opacity:1}} exit={{opacity:0,y:"-4%"}} transition={{duration:.4}} className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-center text-white" style={{background:"radial-gradient(ellipse at center,#12354d,#050e1c 70%)"}}>
+ <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35}} className="text-xs font-semibold tracking-[.4em] text-cyan-300">WELCOME TO</motion.p>
+ <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:.15,duration:.5}} className="mt-4 text-4xl font-extrabold tracking-tight sm:text-7xl">AASHISH <span className="text-cyan-300">PANT</span></motion.div>
+ <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.4,duration:.4}} className="mt-4 text-sm tracking-[.25em] text-slate-300">PERSONAL PORTFOLIO</motion.p>
+ <div className="mt-8 h-px w-32 bg-white/20"><motion.div initial={{scaleX:0}} animate={{scaleX:1}} transition={{duration:1.4,ease:"linear"}} className="h-full origin-left bg-cyan-300"/></div>
+ <button onClick={()=>setVisible(false)} className="absolute bottom-8 right-8 text-sm text-cyan-100 underline underline-offset-4">Skip intro</button>
+ </motion.div>}</AnimatePresence>;
+}
+
 import { ArrowDownRight, Mail } from "lucide-react";
 import profileMobile from "@/assets/aashish-profile-320.webp.asset.json";
 import profileDesktop from "@/assets/aashish-profile-600.webp.asset.json";
@@ -6,6 +28,8 @@ const mobile = new URL(profileMobile.url, "https://aashishpant.lovable.app").hre
 const desktop = new URL(profileDesktop.url, "https://aashishpant.lovable.app").href;
 
 const HeroSection = () => (
+  <>
+  <WelcomeIntro />
   <section id="hero" className="cinematic-hero relative isolate overflow-hidden bg-[#071522] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:"radial-gradient(ellipse at 5% 5%, #12465c 0%, transparent 38%), radial-gradient(ellipse at 75% 0%, #243b80 0%, transparent 45%), radial-gradient(ellipse at 100% 100%, #10334b 0%, transparent 40%)"}} />
     <div aria-hidden="true" className="aurora-field"><i/><i/><i/></div>
@@ -35,5 +59,6 @@ const HeroSection = () => (
       </figure>
     </div>
   </section>
+  </>
 );
 export default HeroSection;

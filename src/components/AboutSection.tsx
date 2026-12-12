@@ -9,12 +9,6 @@ const highlights = [
   { icon: PenLine, label: "Social Writer", color: "from-rose-400 to-pink-500" },
 ];
 
-const stats = [
-  { value: "1st", label: "Year Student" },
-  { value: "3.86", label: "GPA (+2 Science)" },
-  { value: "5+", label: "Skills Mastered" },
-];
-
 const AboutSection = () => (
   <section id="about" className="relative overflow-hidden">
     {/* Subtle bg pattern */}
@@ -46,23 +40,6 @@ const AboutSection = () => (
                 Aashish Pant is a motivated and creative first-year Computer Engineering student based in Kathmandu, Nepal. </p>
               <details className="mt-2 pl-3 text-sm text-muted-foreground"><summary className="cursor-pointer text-accent font-medium">Read more</summary><p className="mt-2 leading-relaxed">Alongside his technical journey, he is deeply engaged in understanding politics as a political observer and actively contributes as a social writer focusing on youth voices. He aims to uplift perspectives through impactful articles and digital platforms. With strong communication skills and curiosity, he bridges technology and society.
               </p></details>
-            </div>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-2 mt-3">
-              {stats.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  className="text-center glass-card !p-2"
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                >
-                  <div className="text-2xl font-display font-bold gradient-text">{s.value}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
-                </motion.div>
-              ))}
             </div>
           </div>
 

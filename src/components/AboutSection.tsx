@@ -37,9 +37,9 @@ const AboutSection = () => (
             <div className="glass-card relative overflow-hidden !p-4">
               <div className="absolute top-0 left-0 w-1 h-full rounded-full" style={{ background: "var(--gradient-accent)" }} />
               <p className="text-foreground/80 leading-relaxed text-base pl-3">
-                Aashish Pant is a motivated and creative first-year Computer Engineering student based in Kathmandu, Nepal. </p>
-              <details className="mt-2 pl-3 text-sm text-muted-foreground"><summary className="cursor-pointer text-accent font-medium">Read more</summary><p className="mt-2 leading-relaxed">Alongside his technical journey, he is deeply engaged in understanding politics as a political observer and actively contributes as a social writer focusing on youth voices. He aims to uplift perspectives through impactful articles and digital platforms. With strong communication skills and curiosity, he bridges technology and society.
-              </p></details>
+                Aashish Pant is a motivated and creative second-year Computer Engineering student based in Kathmandu, Nepal. </p>
+              <p className="mt-3 text-foreground/80 leading-relaxed text-base pl-3">Alongside his technical journey, he is deeply engaged in understanding politics as a political observer and actively contributes as a social writer focusing on youth voices. He aims to uplift perspectives through impactful articles and digital platforms. With strong communication skills and curiosity, he bridges technology and society.
+              </p>
             </div>
           </div>
 

@@ -3,25 +3,25 @@ import { GraduationCap, Calendar, Trophy } from "lucide-react";
 
 const education = [
   {
-    degree: "Bachelor in Computer Engineering",
+    degree: "Bachelor’s Degree in Computer Engineering",
     school: "Nepal College of Information and Technology",
-    year: "2082 – Present",
+    year: "2082 BS – Present",
     gpa: null,
     status: "Currently Pursuing",
     icon: "🎓",
   },
   {
-    degree: "+2 Science",
+    degree: "Higher Secondary Education (+2 Science)",
     school: "LRI School (NEB Board)",
-    year: "2079 – 2082",
+    year: "2079–2082 BS",
     gpa: "3.86",
     status: "Completed",
     icon: "🏆",
   },
   {
-    degree: "SEE (School Level)",
+    degree: "Secondary Education Examination (SEE)",
     school: "Shree Mountain EMB School (NEB Board)",
-    year: "Completed 2079",
+    year: "2079 BS",
     gpa: "3.70",
     status: "Completed",
     icon: "🏫",
@@ -47,62 +47,21 @@ const EducationSection = () => (
         <h2 className="section-title">Academic <span className="gradient-text">Journey</span></h2>
         <p className="section-subtitle">Building a strong foundation</p>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-accent/50 to-transparent" />
-
-          <div className="space-y-10">
-            {education.map((e, i) => (
-              <motion.div
-                key={i}
-                className={`relative flex items-start gap-6 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-10">
-                  <motion.div
-                    className="w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg border-4 border-background"
-                    style={{ background: "var(--gradient-accent)" }}
-                    whileHover={{ scale: 1.15 }}
-                  >
-                    {e.icon}
-                  </motion.div>
-                </div>
-
-                {/* Card */}
-                <div className={`ml-16 md:ml-0 md:w-[calc(50%-40px)] ${i % 2 === 0 ? "" : "md:ml-auto"}`}>
-                  <div className="glass-card hover-lift group relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-24 h-24 opacity-5 rounded-bl-full" style={{ background: "var(--gradient-accent)" }} />
-                    
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${e.gpa ? "bg-emerald-500/10 text-emerald-300 border-emerald-400/30" : "bg-accent/10 text-accent border-accent/30"}`}>
-                        {e.status}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-lg group-hover:text-accent transition-colors">{e.degree}</h3>
-                    <p className="text-muted-foreground mt-1">{e.school}</p>
-                    
-                    <div className="flex items-center gap-4 mt-3 text-sm text-muted-foreground">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar size={14} className="text-accent" /> {e.year}
-                      </span>
-                      {e.gpa && (
-                        <span className="flex items-center gap-1.5">
-                          <Trophy size={14} className="text-amber-500" />
-                          <span className="font-semibold text-foreground">GPA: {e.gpa}</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {education.map((e) => (
+            <article key={e.degree} className="glass-card !p-5 flex flex-col gap-3 min-w-0">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <GraduationCap size={24} className="text-accent shrink-0" />
+                <span className="text-xs font-medium text-accent rounded-full border border-accent/30 px-2 py-1">{e.status}</span>
+              </div>
+              <h3 className="text-lg font-semibold leading-snug tracking-normal text-left">{e.degree}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{e.school}</p>
+              <div className="mt-auto pt-3 border-t border-border flex flex-wrap gap-3 text-sm">
+                <span className="flex items-center gap-1.5 text-muted-foreground"><Calendar size={14} className="text-accent" />{e.year}</span>
+                {e.gpa && <span className="flex items-center gap-1.5 font-semibold"><Trophy size={14} className="text-amber-400" />GPA: {e.gpa}</span>}
+              </div>
+            </article>
+          ))}
         </div>
       </motion.div>
     </div>

@@ -9,6 +9,15 @@ import comingSoonImg from "@/assets/article-coming-soon.jpg?w=480;768;1024&forma
 
 const articles = [
   {
+    title: "Is media scrutiny harsher on women politicians than on their male counterparts?",
+    description: "My contribution to WOW Nepal’s Men Speak feature on gender bias in political media coverage and equal standards for leadership.",
+    href: "https://wownepal.com.np/is-media-scrutiny-harsher-on-women-politicians-than-on-their-male-counterparts/",
+    image: null,
+    category: "WOW Nepal",
+    readTime: "Mar 24, 2026",
+    author: "Aashish Pant (Contributor)",
+  },
+  {
     title: "१८ वर्षे आँखाबाट मेरो देश, मेरो भविष्य !",
     description:
       "An 18-year-old's perspective on Nepal's future, identity, and the dreams of a new generation stepping into civic life.",
@@ -38,15 +47,6 @@ const articles = [
     category: "Society",
     readTime: "6 min read",
     author: "Aashish Pant",
-  },
-  {
-    title: "Is media scrutiny harsher on women politicians than on their male counterparts?",
-    description: "My contribution to WOW Nepal’s Men Speak feature on gender bias in political media coverage and equal standards for leadership.",
-    href: "https://wownepal.com.np/is-media-scrutiny-harsher-on-women-politicians-than-on-their-male-counterparts/",
-    image: null,
-    category: "WOW Nepal",
-    readTime: "Mar 24, 2026",
-    author: "Aashish Pant (Contributor)",
   },
   {
     title: "Coming Soon",

@@ -56,7 +56,7 @@ const ProjectsSection = () => (
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="editorial-projects grid gap-6">
           {projects.map((p, i) => (
             <motion.article
               key={p.title}
@@ -67,10 +67,10 @@ const ProjectsSection = () => (
               className="glass-card group flex flex-col"
             >
               <div
-                className="h-12 w-12 rounded-xl grid place-items-center mb-4 text-white"
+                className="editorial-project-art grid place-items-center mb-4 text-white"
                 style={{ background: "var(--gradient-np)" }}
               >
-                <p.icon size={20} />
+                <span className="editorial-project-number">0{i+1} / PROJECT</span><p.icon size={64} strokeWidth={1}/><span className="editorial-project-caption">{p.tags.join(" / ")}</span>
               </div>
               <h3 className="font-display font-bold text-lg text-foreground mb-2">
                 {p.title}

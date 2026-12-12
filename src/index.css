@@ -277,3 +277,13 @@ main section[id]:not(#hero):not(.modern-hero) > .section-container { padding-blo
 main section[id]:not(#hero):not(.modern-hero) .section-title { margin-top: .5rem; }
 main section[id]:not(#hero):not(.modern-hero) .section-subtitle { margin-top: .5rem; margin-bottom: 1.25rem; }
 @media (min-width: 768px) { main section[id]:not(#hero):not(.modern-hero) > .section-container { padding-block: 2.75rem; } }
+
+/* Editorial hero: portrait first, introduction visible at laptop widths. */
+.modern-hero .section-container {gap:clamp(1.5rem,5vw,4rem);}
+.modern-hero .hero-portrait {max-width:340px;}
+.modern-hero .hero-portrait img {border-width:2px;box-shadow:0 0 0 9px #79b6ff12,0 24px 70px #0006;}
+.modern-hero .hero-portrait figcaption {padding-top:18px;letter-spacing:.16em;font-size:.7rem;}
+.modern-hero .hero-name {font-size:clamp(2.8rem,5.4vw,5.5rem);margin-top:.5rem;}
+.modern-hero .hero-badge {font-size:.72rem;}
+@media(min-width:768px){.modern-hero .section-container{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);}.modern-hero .section-container > .hero-intro{text-align:left}.modern-hero .section-container > .hero-intro > p{margin-left:0;margin-right:0}.modern-hero .section-container > .hero-intro > div{justify-content:flex-start}}
+@media(max-width:767px){.modern-hero .hero-portrait{max-width:210px}.modern-hero .hero-name{font-size:clamp(2.6rem,9vw,4rem)}.modern-hero .hero-portrait figcaption{display:none}.modern-hero .hero-intro{padding-inline:.25rem}}

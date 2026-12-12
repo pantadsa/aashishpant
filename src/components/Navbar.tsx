@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoA from "@/assets/logo-a.jpg?w=96&format=webp&quality=90";
+
 
 const navLinks = [
+  { label: "Home", id: "hero" },
   { label: "About", id: "about" },
-  { label: "Education", id: "education" },
-  { label: "Skills", id: "skills" },
+
   { label: "Projects", id: "projects" },
   { label: "Writing", id: "articles" },
   { label: "Contact", id: "contact" },
@@ -37,13 +37,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
       <nav className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
         <a href="#hero" className="flex items-center gap-2.5" aria-label="Aashish Pant — home">
-          <img
-            src={logoA}
-            alt="Aashish Pant monogram"
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-sm object-cover"
-          />
+          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-sm bg-primary font-display text-lg text-primary-foreground">AP</span>
           <span className="font-display text-lg leading-none text-foreground">Aashish Pant</span>
         </a>
 

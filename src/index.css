@@ -256,3 +256,11 @@ h1,h2,h3 {font-family: inherit; font-weight: 700; letter-spacing: -.045em;}
 header.sticky {background:#080f20e8;}
 header.sticky nav {max-width:1200px;height:76px;}
 @media(max-width:640px){.hero-headline{font-size:clamp(3rem,12vw,5rem)}.modern-hero .section-container{padding-top:3rem;padding-bottom:3rem}.hero-portrait{max-width:340px}}
+
+/* Circular profile portrait, with a restrained orbital frame. */
+.hero-portrait {max-width:440px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; isolation:isolate;}
+.hero-portrait::before {content:"";position:absolute;z-index:-1;inset:-12px -12px auto;aspect-ratio:1;border-radius:50%;border:1px solid #79b6ff50;background:radial-gradient(circle,#2563eb35,transparent 72%);}
+.hero-portrait img {display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 35%;border-radius:50%;border:4px solid #83baff;box-shadow:0 0 55px #2563eb40;}
+.hero-portrait figcaption {justify-content:center;text-align:center;padding:24px 0 0;}
+.hero-portrait figcaption>span {display:none;}
+@media(max-width:640px){.hero-portrait{max-width:270px;}}

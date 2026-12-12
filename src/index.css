@@ -318,3 +318,29 @@ main section[id]:not(#hero) > .section-container {padding-block:3rem;}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.glass-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;}.glass-card:hover{transform:translateY(-3px);box-shadow:0 15px 40px #d946ef16;}.cinematic-portrait::before{animation:portrait-orbit 40s linear infinite;}}
 @keyframes portrait-orbit {to{transform:rotate(360deg);}}
 @media(max-width:767px){.cinematic-hero .cinematic-name{font-size:clamp(3.2rem,13vw,5rem);}.cinematic-hero > div:nth-of-type(2){gap:1.8rem;padding-block:2.5rem;}.cinematic-hero .order-2{text-align:center;}.cinematic-hero .order-2 > p{margin-inline:auto;}.cinematic-hero .order-2 > div{justify-content:center;}.academic-timeline{border-left:1px solid #d8b4fe55;padding-left:12px;}}
+
+/* Immersive aurora edition */
+.cinematic-hero {background:#0b0615;min-height: min(720px,85vh);}
+.aurora-field,.star-field {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+.aurora-field i {position:absolute;width:65%;height:80%;border-radius:50%;filter:blur(85px);opacity:.45;mix-blend-mode:screen;}
+.aurora-field i:nth-child(1){background:#a21caf;left:-20%;top:-35%;animation:aurora-drift 12s ease-in-out infinite alternate;}
+.aurora-field i:nth-child(2){background:#4338ca;right:-15%;bottom:-30%;animation:aurora-drift 16s ease-in-out infinite alternate-reverse;}
+.aurora-field i:nth-child(3){background:#db2777;left:35%;top:10%;width:35%;opacity:.22;animation:aurora-drift 10s ease-in-out infinite alternate;}
+.star-field span {position:absolute;width:3px;height:3px;border-radius:50%;background:#f5d0fe;box-shadow:0 0 9px #f0abfc;animation:star-glimmer 4s ease-in-out infinite;}
+@keyframes aurora-drift {from{transform:translate3d(-5%,0,0) scale(.9)}to{transform:translate3d(18%,15%,0) scale(1.15)}}
+@keyframes star-glimmer {0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.85;transform:translateY(-12px)}}
+.cinematic-hero > div:nth-of-type(4){position:relative;z-index:1;min-height:inherit;}
+.cinematic-name {text-shadow:0 8px 65px #d946ef35;}
+.cinematic-portrait {isolation:isolate;}
+.cinematic-portrait::after {content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(from 45deg,transparent,#e879f9,transparent 35%,#818cf8,transparent 75%);filter:blur(18px);opacity:.55;animation:portrait-orbit 14s linear infinite;}
+.portrait-label {position:relative;margin:-12px auto 0;width:max-content;max-width:95%;padding:12px 20px;border:1px solid #f9a8d455;border-radius:14px;background:#170d26ed;box-shadow:0 12px 30px #0005;text-align:center;}
+.portrait-label span {display:block;font-size:9px;letter-spacing:.2em;color:#f9a8d4;}
+.portrait-label strong {display:block;font-size:14px;margin-top:4px;color:#fff;}
+.cinematic-hero a {box-shadow:0 6px 24px #d946ef25;transition:transform .25s,box-shadow .25s;}
+.cinematic-hero a:hover {transform:translateY(-3px);box-shadow:0 8px 30px #d946ef65;}
+main section[id]:not(#hero) .section-title {position:relative;}
+main section[id]:not(#hero) .section-title::after {content:"";display:block;width:56px;height:3px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#f472b6,#a78bfa);box-shadow:0 0 15px #d946ef66;}
+.glass-card {background:radial-gradient(ellipse at top right,#6b267a22,transparent 60%),linear-gradient(145deg,#281a36,#171020);}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.glass-card:hover{transform:perspective(1000px) translateY(-6px) rotateX(2deg);box-shadow:0 20px 50px #0005,0 0 24px #d946ef25;}.cinematic-portrait:hover img{transform:scale(1.045);}.cinematic-portrait img{transition:transform .6s ease;}}
+@media(max-width:767px){.cinematic-hero{min-height:0;}.cinematic-hero > div:nth-of-type(4){gap:1.5rem;padding-block:2.5rem;}.aurora-field i{filter:blur(45px);}.star-field span:nth-child(n+13){display:none;}.portrait-label{padding:8px 14px;}.cinematic-portrait::after{filter:blur(10px);}}
+@media(prefers-reduced-motion:reduce){.aurora-field i,.star-field span,.cinematic-portrait::after{animation:none!important;}}

@@ -264,3 +264,6 @@ header.sticky nav {max-width:1200px;height:76px;}
 .hero-portrait figcaption {justify-content:center;text-align:center;padding:24px 0 0;}
 .hero-portrait figcaption>span {display:none;}
 @media(max-width:640px){.hero-portrait{max-width:270px;}}
+
+.modern-hero .section-container > .hero-portrait {order:-1;}
+@media(min-width:1024px){.modern-hero .section-container{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);}}

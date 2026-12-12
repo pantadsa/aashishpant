@@ -7,12 +7,14 @@ import genzImg from "@/assets/article-genz-politics.jpg?w=480;768;1024&format=we
 import voteImg from "@/assets/article-vote-rebellion.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 import comingSoonImg from "@/assets/article-coming-soon.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 
+import wowImg from "@/assets/Aashish Pant Menspeak Feature.png?w=480;768;1024&format=webp&quality=85&as=srcset";
+
 const articles = [
   {
     title: "Is media scrutiny harsher on women politicians than on their male counterparts?",
     description: "My contribution to WOW Nepal’s Men Speak feature on gender bias in political media coverage and equal standards for leadership.",
     href: "https://wownepal.com.np/is-media-scrutiny-harsher-on-women-politicians-than-on-their-male-counterparts/",
-    image: null,
+    image: wowImg,
     category: "WOW Nepal",
     readTime: "Mar 24, 2026",
     author: "Aashish Pant (Contributor)",
@@ -112,9 +114,9 @@ const ArticlesSection = () => {
                   loading="lazy"
                   width={1024}
                   height={640}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className={`w-full h-full ${a.category === "WOW Nepal" ? "object-contain bg-[#eee8df]" : "object-cover group-hover:scale-110"} transition-transform duration-700`}
                 /> : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-cyan-900 text-4xl font-serif font-bold tracking-widest text-white">WOW</div>}
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />
+                {a.category !== "WOW Nepal" && <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />}
                 <span className="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-background/80 backdrop-blur border border-accent/30 text-accent">
                   {a.category}
                 </span>

@@ -40,6 +40,15 @@ const articles = [
     author: "Aashish Pant",
   },
   {
+    title: "Is media scrutiny harsher on women politicians than on their male counterparts?",
+    description: "My contribution to WOW Nepal’s Men Speak feature on gender bias in political media coverage and equal standards for leadership.",
+    href: "https://wownepal.com.np/is-media-scrutiny-harsher-on-women-politicians-than-on-their-male-counterparts/",
+    image: null,
+    category: "WOW Nepal",
+    readTime: "Mar 24, 2026",
+    author: "Aashish Pant (Contributor)",
+  },
+  {
     title: "Coming Soon",
     description: "New insights on politics, youth, and digital society.",
     href: "#",
@@ -94,7 +103,7 @@ const ArticlesSection = () => {
               className="group glass-card !p-0 overflow-hidden flex flex-col shrink-0 snap-start w-[85%] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
             >
               <div className="relative overflow-hidden h-32 sm:h-36">
-                <img
+                {a.image ? <img
                   src={a.image.split(",").at(-1)?.trim().split(" ")[0]}
                   srcSet={a.image}
                   sizes="(min-width: 1024px) 480px, (min-width: 768px) calc((100vw - 96px) / 2), calc(100vw - 40px)"
@@ -104,7 +113,7 @@ const ArticlesSection = () => {
                   width={1024}
                   height={640}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
+                /> : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-cyan-900 text-4xl font-serif font-bold tracking-widest text-white">WOW</div>}
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />
                 <span className="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-background/80 backdrop-blur border border-accent/30 text-accent">
                   {a.category}

@@ -1,10 +1,11 @@
 import { motion } from "@/components/adaptive-motion";
-import { GraduationCap, Calendar, Trophy } from "lucide-react";
+import { GraduationCap, Calendar, Trophy, ExternalLink } from "lucide-react";
 
 const education = [
   {
     degree: "Bachelor’s Degree in Computer Engineering",
     school: "Nepal College of Information and Technology",
+    website: "https://www.ncit.edu.np/",
     year: "2082 BS – Present",
     gpa: null,
     status: "Currently Pursuing",
@@ -13,6 +14,7 @@ const education = [
   {
     degree: "Higher Secondary Education (+2 Science)",
     school: "LRI School (NEB Board)",
+    website: "https://lrischool.edu.np/",
     year: "2079–2082 BS",
     gpa: "3.86",
     status: "Completed",
@@ -21,6 +23,7 @@ const education = [
   {
     degree: "Secondary Education Examination (SEE)",
     school: "Shree Mountain EMB School (NEB Board)",
+    website: "https://www.schoolandcollegelistings.com/NP/Dadeldhura/414636562432269/Shree-Mountain-EMB-School",
     year: "2079 BS",
     gpa: "3.70",
     status: "Completed",
@@ -55,7 +58,7 @@ const EducationSection = () => (
                 <span className="text-xs font-medium text-accent rounded-full border border-accent/30 px-2 py-1">{e.status}</span>
               </div>
               <h3 className="text-lg font-semibold leading-snug tracking-normal text-left">{e.degree}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{e.school}</p>
+              <a href={e.website} target="_blank" rel="noopener noreferrer" className="text-sm leading-relaxed text-accent hover:underline inline-flex items-start gap-1.5">{e.school}<ExternalLink size={14} className="shrink-0 mt-1" aria-hidden="true" /></a>
               <div className="mt-auto pt-3 border-t border-border flex flex-wrap gap-3 text-sm">
                 <span className="flex items-center gap-1.5 text-muted-foreground"><Calendar size={14} className="text-accent" />{e.year}</span>
                 {e.gpa && <span className="flex items-center gap-1.5 font-semibold"><Trophy size={14} className="text-amber-400" />GPA: {e.gpa}</span>}

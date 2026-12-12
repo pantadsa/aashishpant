@@ -8,6 +8,8 @@ const desktop = new URL(profileDesktop.url, "https://aashishpant.lovable.app").h
 const HeroSection = () => (
   <section id="hero" className="cinematic-hero relative isolate overflow-hidden bg-[#10091d] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:"radial-gradient(ellipse at 5% 5%, #701d50 0%, transparent 38%), radial-gradient(ellipse at 75% 0%, #42135d 0%, transparent 45%), radial-gradient(ellipse at 100% 100%, #37122f 0%, transparent 40%)"}} />
+    <div aria-hidden="true" className="aurora-field"><i/><i/><i/></div>
+    <div aria-hidden="true" className="star-field">{Array.from({length:24},(_,i)=><span key={i} style={{left:`${(i*37+11)%100}%`,top:`${(i*23+7)%100}%`,animationDelay:`${i*.31}s`}} />)}</div>
     <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 md:grid-cols-[1.1fr_0.9fr] md:px-10 md:py-20">
       <div className="relative z-10 order-2 md:order-1">
         <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-pink-300"><span className="h-2 w-2 rounded-full bg-pink-500"/> Kathmandu, Nepal</p>
@@ -28,6 +30,7 @@ const HeroSection = () => (
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute bottom-3 left-0 h-24 w-full -rotate-12 rounded-[50%] border-b-2 border-pink-500/70"/>
         <span aria-hidden="true" className="absolute right-0 top-12 h-3 w-3 rounded-full bg-pink-500/70"/>
+        <div className="portrait-label"><span>01 / PERSONAL PORTFOLIO</span><strong>Technology × Society</strong></div>
         <span aria-hidden="true" className="absolute bottom-16 left-0 h-2 w-2 rounded-full bg-pink-500"/>
       </figure>
     </div>

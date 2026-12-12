@@ -9,7 +9,7 @@ const HeroSection = () => (
   <section id="hero" className="relative isolate overflow-hidden bg-[#121212] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:"radial-gradient(ellipse at 5% 5%, #392416 0%, transparent 38%), radial-gradient(ellipse at 75% 0%, #202020 0%, transparent 45%), radial-gradient(ellipse at 100% 100%, #211a15 0%, transparent 40%)"}} />
     <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 md:grid-cols-[1.1fr_0.9fr] md:px-10 md:py-20">
-      <div className="relative z-10">
+      <div className="relative z-10 order-2 md:order-1">
         <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400"><span className="h-2 w-2 rounded-full bg-orange-500"/> Kathmandu, Nepal</p>
         <p className="mb-2 text-lg font-medium text-white/80">Hello, I’m</p>
         <h1 className="!text-white text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Aashish<br/><span className="text-orange-400">Pant.</span></h1>
@@ -20,7 +20,7 @@ const HeroSection = () => (
           <a href="#contact" className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"><Mail size={17}/> Let's connect</a>
         </div>
       </div>
-      <figure className="relative mx-auto w-full max-w-[350px] md:max-w-[420px]">
+      <figure className="relative order-1 md:order-2 mx-auto w-full max-w-[280px] md:max-w-[420px]">
         <div aria-hidden="true" className="absolute inset-8 rounded-full bg-orange-500/10 blur-3xl"/>
         <div className="relative mx-auto aspect-square w-[85%] overflow-hidden rounded-full border border-orange-400/30 bg-[#242424] shadow-2xl">
           <img src={desktop} srcSet={mobile + " 320w, " + desktop + " 600w"} sizes="(min-width: 768px) 360px, 280px" alt="Aashish Pant" width={600} height={800} fetchPriority="high" className="h-full w-full object-cover object-center"/>

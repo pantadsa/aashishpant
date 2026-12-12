@@ -31,7 +31,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b1424]/95 backdrop-blur-xl shadow-sm">
       <nav aria-label="Main navigation" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
         <a href="/#hero" className="flex shrink-0 items-center gap-3" aria-label="Aashish Pant — home">
-          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/40 bg-sky-400/10 text-sm font-bold tracking-tight text-sky-300">AP</span>
+          <img src="data:image/webp;base64,UklGRnQCAABXRUJQVlA4IGgCAADQDQCdASpAAEAAPsFUn0unpKKhsBIM+PAYCWMA0lWDpPOOsbCGzoSE0vyq3nS/5GGMwcMKg+MSrVD4cjfaaS14WtMPcBlVV95+Tyk6pEofqXY+ZMTh2pEX5bGv3TCkyWkwzQL+sulaYMNVHPcQ0CjOPpp25euvDAD++e8yG76IYmyDu+/OPRRMSwpodz3JVRyb2wss0fEiCfXfQGd1+2HmyI2AkV4JgTM0XxcZhtfg+i1zMx57Ae6h8MkSfZbGUXNUial7F5H0Dhk8UdmhbtTTL2ePJrbx31ytyeiUlfeKL5tKj7HB+zPbvVcHaFbwxPbKesMxd3p98K/Xr2ucEju1CwU8+qlScqdS4VdIhMmgLLZ0eSdjMYAGq5TIdx9+sL9LuZ8/0thYclGcWr+l+SVbCZhZpFoLmEmD09s2AYWVcqdLRw4/V5XTvd/T0ibN4iqEEMT1+JDkU5cC2pxkhclL9igGemWrh5xgmeYvI6KFW2zFWhQPUhL7Pu/OMdsqusYMBH+6f/lADao+YTkza06ceJArenaR/8Lne6v9K0phT4ovS2NY3DtnJ2wOTPcY4hN/JfLFKqu2RQcIrbjZW7nVa8CL5NrvZ57gBilUYcQWNM8Xek9Xn26fKyHjRX3KKYLraF3SnQvw2IzxewvMd/oAWqr+7f5cm4DOypgEYTNg/girHoiNqVqf5xBhVhHXkfkXBhzb8THxVNsH5v6IJqeas9LfnmvSzAjqhSf+O2FEVZk2F7ULKabb5keJHpa1wjnaR0GGT03A7HsnhyqaGNIuCeVXvfiUI/9Yt5ONMmG/ajk3n02AAAAA" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-full border border-sky-400/40 object-cover" />
           <span className="text-base font-semibold tracking-tight text-white">Aashish Pant</span>
         </a>
         <div className="hidden items-center gap-5 lg:flex">

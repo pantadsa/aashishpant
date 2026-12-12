@@ -83,7 +83,7 @@ const ArticlesSection = () => {
             <Button variant="outline" size="icon" onClick={() => move(1)} aria-label="Next article"><ChevronRight size={18} /></Button>
           </div>
         </div>
-        <div ref={track} tabIndex={0} aria-label="Published articles" className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
+        <div ref={track} tabIndex={0} aria-label="Published articles" className="editorial-articles flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
           {articles.map((a, i) => (
             <motion.article
               key={i}
@@ -93,7 +93,7 @@ const ArticlesSection = () => {
               transition={{ delay: i * 0.1, duration: 0.5 }}
               className="group glass-card !p-0 overflow-hidden flex flex-col shrink-0 snap-start w-[85%] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
             >
-              <div className="relative overflow-hidden h-32 sm:h-36">
+              <div className="editorial-article-image relative overflow-hidden">
                 <img
                   src={a.image.split(",").at(-1)?.trim().split(" ")[0]}
                   srcSet={a.image}
@@ -124,7 +124,7 @@ const ArticlesSection = () => {
                 <h3 className="font-display font-bold text-base text-foreground leading-snug mb-2 group-hover:text-accent transition-colors">
                   {a.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1 line-clamp-2">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1">
                   {a.description}
                 </p>
 

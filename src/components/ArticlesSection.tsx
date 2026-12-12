@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { ArrowUpRight, Clock, User, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import youthImg from "@/assets/Naya Sandesh Youth Vision Banner.png?w=480;768;1024&format=webp&quality=85&as=srcset";
-import genzImg from "@/assets/article-genz-politics.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
+import genzImg from "@/assets/snap-pro-1774586746942-e1774586782524-750x430.webp?w=480;768;1024&format=webp&quality=85&as=srcset";
 import voteImg from "@/assets/article-vote-rebellion.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 import comingSoonImg from "@/assets/article-coming-soon.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 
@@ -114,9 +114,9 @@ const ArticlesSection = () => {
                   loading="lazy"
                   width={1024}
                   height={640}
-                  className={`w-full h-full ${(a.category === "WOW Nepal" || a.image === youthImg) ? "object-contain bg-[#eee8df]" : "object-cover group-hover:scale-110"} transition-transform duration-700`}
+                  className={`w-full h-full ${(a.category === "WOW Nepal" || a.image === youthImg || a.image === genzImg) ? "object-contain bg-[#eee8df]" : "object-cover group-hover:scale-110"} transition-transform duration-700`}
                 /> : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-cyan-900 text-4xl font-serif font-bold tracking-widest text-white">WOW</div>}
-                {a.category !== "WOW Nepal" && a.image !== youthImg && <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />}
+                {a.category !== "WOW Nepal" && a.image !== youthImg && a.image !== genzImg && <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />}
                 <span className="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-background/80 backdrop-blur border border-accent/30 text-accent">
                   {a.category}
                 </span>

@@ -267,3 +267,7 @@ header.sticky nav {max-width:1200px;height:76px;}
 
 .modern-hero .section-container > .hero-portrait {order:-1;}
 @media(min-width:1024px){.modern-hero .section-container{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);}}
+
+.hero-name {font-size:clamp(3rem,5.8vw,5.8rem);line-height:1.06;letter-spacing:-.055em;font-weight:750;}
+.modern-hero .section-container > div > p.text-lg {font-size:1.05rem;line-height:1.8;max-width:48ch;}
+@media(max-width:1023px){.modern-hero .section-container > div{text-align:center}.modern-hero .section-container > div > p{margin-left:auto;margin-right:auto}.modern-hero .section-container > div > div{justify-content:center}}

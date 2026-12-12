@@ -1,7 +1,7 @@
 import { motion } from "@/components/adaptive-motion";
 import { ArrowUpRight, Clock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import youthImg from "@/assets/article-youth-future.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
+import youthImg from "@/assets/Naya Sandesh Youth Vision Banner.png?w=480;768;1024&format=webp&quality=85&as=srcset";
 import genzImg from "@/assets/article-genz-politics.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 import voteImg from "@/assets/article-vote-rebellion.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 import comingSoonImg from "@/assets/article-coming-soon.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";

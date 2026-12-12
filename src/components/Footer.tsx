@@ -79,7 +79,7 @@ const Footer = () => (
           </h4>
           <div className="space-y-2 text-sm text-foreground/70">
             <p className="flex items-center gap-2"><MapPin size={14} className="text-[hsl(var(--np-blue))]" /> Kathmandu, Nepal</p>
-            <p className="flex items-center gap-2"><Mail size={14} className="text-[hsl(var(--np-blue))]" /> pantaashish2076@gmail.com</p>
+            <p className="flex items-center gap-2"><Mail size={14} className="text-[hsl(var(--np-blue))]" /> pantaashish00@gmail.com</p>
             <p className="flex items-center gap-2"><Phone size={14} className="text-[hsl(var(--np-blue))]" /> +977 9841699162</p>
           </div>
           <div className="flex items-center gap-3 mt-5">

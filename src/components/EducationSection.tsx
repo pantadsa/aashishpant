@@ -50,11 +50,11 @@ const EducationSection = () => (
         <h2 className="section-title">Academic <span className="gradient-text">Journey</span></h2>
         <p className="section-subtitle">Building a strong foundation</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {education.map((e) => (
+        <div className="academic-timeline grid grid-cols-1 md:grid-cols-3 gap-4">
+          {education.map((e, i) => (
             <article key={e.degree} className="glass-card !p-5 flex flex-col gap-3 min-w-0">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <GraduationCap size={24} className="text-accent shrink-0" />
+                <span className="timeline-marker"><GraduationCap size={22} /><span>0{i + 1}</span></span>
                 <span className="text-xs font-medium text-accent rounded-full border border-accent/30 px-2 py-1">{e.status}</span>
               </div>
               <h3 className="text-lg font-semibold leading-snug tracking-normal text-left">{e.degree}</h3>

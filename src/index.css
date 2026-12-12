@@ -5,8 +5,8 @@
 @layer base {
   /* Paper & Ink — light is the primary theme */
   :root {
-    --background: 44 25% 96%;
-    --foreground: 30 6% 11%;
+    --background: 42 33% 97%;
+    --foreground: 160 15% 12%;
 
     --card: 40 30% 99%;
     --card-foreground: 30 6% 11%;
@@ -23,7 +23,7 @@
     --muted: 40 18% 92%;
     --muted-foreground: 33 6% 40%;
 
-    --accent: 8 52% 42%;
+    --accent: 165 43% 28%;
     --accent-foreground: 44 25% 97%;
 
     --destructive: 0 65% 45%;
@@ -31,18 +31,18 @@
 
     --border: 38 14% 86%;
     --input: 38 14% 84%;
-    --ring: 8 52% 42%;
+    --ring: 165 43% 28%;
 
     --radius: 0.35rem;
 
     --sidebar-background: 44 25% 96%;
     --sidebar-foreground: 30 6% 11%;
-    --sidebar-primary: 8 52% 42%;
+    --sidebar-primary: 165 43% 28%;
     --sidebar-primary-foreground: 44 25% 97%;
     --sidebar-accent: 40 18% 92%;
     --sidebar-accent-foreground: 30 8% 15%;
     --sidebar-border: 38 14% 86%;
-    --sidebar-ring: 8 52% 42%;
+    --sidebar-ring: 165 43% 28%;
   }
 
   .dark {
@@ -64,21 +64,21 @@
     --muted: 30 5% 15%;
     --muted-foreground: 38 8% 62%;
 
-    --accent: 10 62% 55%;
+    --accent: 162 45% 64%;
     --accent-foreground: 30 6% 9%;
 
     --border: 30 5% 20%;
     --input: 30 5% 22%;
-    --ring: 10 62% 55%;
+    --ring: 162 45% 64%;
 
     --sidebar-background: 30 6% 9%;
     --sidebar-foreground: 42 20% 92%;
-    --sidebar-primary: 10 62% 55%;
+    --sidebar-primary: 162 45% 64%;
     --sidebar-primary-foreground: 30 6% 9%;
     --sidebar-accent: 30 5% 15%;
     --sidebar-accent-foreground: 42 20% 92%;
     --sidebar-border: 30 5% 20%;
-    --sidebar-ring: 10 62% 55%;
+    --sidebar-ring: 162 45% 64%;
   }
 }
 
@@ -199,4 +199,33 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* Editorial theme: restrained forest accents and warm paper surfaces. */
+@layer components {
+  .glass-card {
+    @apply rounded-xl border border-border bg-card p-5 sm:p-7;
+    box-shadow: 0 4px 20px hsl(var(--foreground) / 0.035);
+  }
+  .gradient-text { color: hsl(var(--accent)); }
+  .section-subtitle { @apply mt-3 text-base leading-relaxed text-muted-foreground; }
+  .hover-lift { transition: border-color 180ms ease, box-shadow 180ms ease; }
+  .hover-lift:hover { border-color: hsl(var(--accent) / 0.45); }
+  .glow-input { @apply bg-background border-border; }
+}
+:root {
+  --np-red: 165 43% 28%;
+  --np-blue: 174 38% 23%;
+  --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+  --gradient-np: var(--gradient-accent);
+}
+.dark {
+  --np-red: 165 43% 28%;
+  --np-blue: 174 38% 23%;
+}
+main > section:not(#hero) { border-bottom: 1px solid hsl(var(--border)); }
+main > section:nth-of-type(even) { background-color: hsl(var(--secondary) / 0.35); }
+a:focus-visible, button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift { transition: none; }
 }

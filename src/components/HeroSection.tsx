@@ -10,14 +10,14 @@ const HeroSection = () => (
     <div className="section-container grid items-center gap-12 lg:grid-cols-[1.25fr_0.85fr] min-h-[78vh]">
       <div className="relative z-10">
         <p className="hero-badge"><span className="status-dot" /> Based in Kathmandu, Nepal</p>
-        <p className="mt-8 text-lg text-slate-300">Hello, I'm Aashish Pant.</p>
-        <h1 className="hero-headline">Engineering.<br/><span>Ideas.</span><br/>Impact.</h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">Computer engineering student and writer exploring the intersection of technology, society and public discourse.</p>
+        <p className="mt-8 text-lg text-slate-300">Hello, I’m</p>
+        <h1 className="hero-headline hero-name">Aashish <span>Pant.</span></h1>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">Computer engineering student &amp; writer. Passionate about technology, meaningful conversations and empowering young voices.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#projects" className="hero-action">Explore my work <ArrowDownRight size={19}/></a>
           <a href="#contact" className="hero-secondary"><Mail size={18}/> Let's connect</a>
         </div>
-        <div className="mt-12 flex flex-wrap gap-5 text-xs uppercase tracking-widest text-slate-400"><span>01 / Technology</span><span>02 / Writing</span><span>03 / Society</span></div>
+        <div className="mt-10 flex flex-wrap gap-5 text-xs uppercase tracking-widest text-slate-400"><span>Technology</span><span>Writing</span><span>Society</span></div>
       </div>
       <figure className="hero-portrait">
         <img src={desktop} srcSet={mobile + " 320w, " + desktop + " 600w"} sizes="(min-width: 1024px) 420px, 90vw" alt="Aashish Pant" width={600} height={800} fetchPriority="high" />

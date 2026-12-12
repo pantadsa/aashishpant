@@ -1,5 +1,6 @@
 import { motion } from "@/components/adaptive-motion";
-import { ArrowUpRight, Clock, User } from "lucide-react";
+import { useRef } from "react";
+import { ArrowUpRight, Clock, User, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import youthImg from "@/assets/article-youth-future.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
 import genzImg from "@/assets/article-genz-politics.jpg?w=480;768;1024&format=webp&quality=85&as=srcset";
@@ -50,7 +51,10 @@ const articles = [
   },
 ];
 
-const ArticlesSection = () => (
+const ArticlesSection = () => {
+  const track = useRef<HTMLDivElement>(null);
+  const move = (direction: number) => { const el = track.current; if (el) el.scrollBy({ left: direction * ((el.firstElementChild?.getBoundingClientRect().width ?? 300) + 16), behavior: "smooth" }); };
+  return (
   <section id="articles" className="relative bg-secondary/30">
     <div className="section-container">
       <motion.div
@@ -72,7 +76,14 @@ const ArticlesSection = () => (
           Selected pieces published in national media
         </p>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <span className="text-xs text-muted-foreground">Swipe or scroll to explore more articles</span>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" onClick={() => move(-1)} aria-label="Previous article"><ChevronLeft size={18} /></Button>
+            <Button variant="outline" size="icon" onClick={() => move(1)} aria-label="Next article"><ChevronRight size={18} /></Button>
+          </div>
+        </div>
+        <div ref={track} tabIndex={0} aria-label="Published articles" className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth">
           {articles.map((a, i) => (
             <motion.article
               key={i}
@@ -80,9 +91,9 @@ const ArticlesSection = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="group glass-card !p-0 overflow-hidden flex flex-col hover-lift"
+              className="group glass-card !p-0 overflow-hidden flex flex-col shrink-0 snap-start w-[85%] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
             >
-              <div className="relative overflow-hidden aspect-[16/10]">
+              <div className="relative overflow-hidden h-32 sm:h-36">
                 <img
                   src={a.image.split(",").at(-1)?.trim().split(" ")[0]}
                   srcSet={a.image}
@@ -100,8 +111,8 @@ const ArticlesSection = () => (
                 </span>
               </div>
 
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
+              <div className="p-4 flex flex-col flex-1">
+                <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
                   <span className="flex items-center gap-1.5">
                     <User size={12} /> {a.author}
                   </span>
@@ -110,10 +121,10 @@ const ArticlesSection = () => (
                   </span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-foreground leading-snug mb-3 group-hover:text-accent transition-colors">
+                <h3 className="font-display font-bold text-base text-foreground leading-snug mb-2 group-hover:text-accent transition-colors">
                   {a.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1 line-clamp-2">
                   {a.description}
                 </p>
 
@@ -153,6 +164,7 @@ const ArticlesSection = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default ArticlesSection;

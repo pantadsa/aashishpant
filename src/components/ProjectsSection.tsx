@@ -1,33 +1,32 @@
 import { motion } from "@/components/adaptive-motion";
 import { ExternalLink, Github, Code2, Newspaper, Cpu } from "lucide-react";
 
-const projects = [
+const projects: { icon: typeof Code2; title: string; description: string; tags: string[]; live?: string; code?: string; liveLabel?: string }[] = [
   {
     icon: Code2,
     title: "Personal Portfolio",
     description:
-      "A modern, animated portfolio built with React, Tailwind CSS, and Framer Motion — showcasing my work as a student, writer, and thinker.",
-    tags: ["React", "Tailwind", "Framer Motion"],
-    live: "#",
-    code: "#",
+      "A responsive personal website showcasing my engineering journey, published articles, projects, and community involvement through a modern, interactive experience.",
+    tags: ["React", "Tailwind CSS", "Framer Motion"],
+    live: "https://www.apant.com.np/",
+    code: "https://github.com/pantadsa/aashishpant",
   },
   {
     icon: Newspaper,
     title: "Youth Voices Blog",
     description:
-      "A long-form writing project amplifying youth perspectives on Nepali politics, technology, and social change.",
-    tags: ["Writing", "Editorial", "Civic Tech"],
+      "A collection of published articles exploring Nepal’s political landscape, youth participation, civic responsibility, and social change.",
+    tags: ["Writing", "Politics", "Society"],
     live: "#articles",
-    code: "#",
+    liveLabel: "Read Articles",
   },
   {
     icon: Cpu,
     title: "Engineering Notes",
     description:
-      "An evolving collection of computer engineering notes, mini-projects, and experiments from my coursework.",
+      "An evolving collection of computer engineering coursework, programming exercises, technical notes, and practical experiments.",
     tags: ["C", "Python", "Hardware"],
-    live: "#",
-    code: "#",
+    
   },
 ];
 
@@ -88,20 +87,22 @@ const ProjectsSection = () => (
                   </span>
                 ))}
               </div>
+              {(p.live || p.code) && (
               <div className="flex items-center gap-3 pt-1 border-t border-border/40">
-                <a
+                {p.live && <a
                   href={p.live}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-[hsl(var(--np-blue))] transition-colors"
                 >
-                  <ExternalLink size={13} /> Live
-                </a>
-                <a
+                  <ExternalLink size={13} /> {p.liveLabel ?? "Live"}
+                </a>}
+                {p.code && <a
                   href={p.code}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-[hsl(var(--np-red))] transition-colors"
                 >
                   <Github size={13} /> Code
-                </a>
+                </a>}
               </div>
+              )}
             </motion.article>
           ))}
         </div>
